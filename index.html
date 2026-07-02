@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoPuzz — Support & Legal</title>
+<style>
+  :root{--blue:#0a72e8;--ink:#1c1c1e;--muted:#5b6470;--bg:#f5f7fb;--card:#fff;--line:#e6ebf2;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);
+    background:linear-gradient(160deg,#eaf3ff,#f5f7fb);min-height:100vh;}
+  .wrap{max-width:620px;margin:0 auto;padding:56px 20px 80px;text-align:center;}
+  .logo{font-size:56px;font-weight:800;letter-spacing:-2px;}
+  .logo span{color:var(--blue);}
+  .tag{color:var(--muted);font-size:18px;margin-top:6px;}
+  .langs{display:flex;gap:6px;justify-content:center;margin:22px 0 30px;}
+  .langs button{font:inherit;font-size:14px;font-weight:600;cursor:pointer;border:1px solid var(--line);
+    background:var(--card);color:var(--muted);padding:6px 12px;border-radius:999px;}
+  .langs button.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin-top:16px;text-align:left;}
+  .card h2{font-size:18px;margin-bottom:8px;}
+  .card p{color:#2b3038;}
+  .links{display:flex;flex-direction:column;gap:10px;margin-top:8px;}
+  .links a{display:block;text-decoration:none;color:var(--blue);font-weight:600;border:1px solid var(--line);
+    border-radius:12px;padding:14px 16px;background:#fafcff;}
+  a{color:var(--blue);}
+  footer{margin-top:28px;color:var(--muted);font-size:13px;}
+  [data-lang]{display:none;}[data-lang].on{display:block;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">So<span>Puzz</span></div>
+  <div class="tag" data-tag>Wave Collapse Puzzle</div>
+  <div class="langs">
+    <button data-set="en" class="active">EN</button>
+    <button data-set="tr">TR</button>
+    <button data-set="fr">FR</button>
+    <button data-set="de">DE</button>
+  </div>
+
+  <div class="links">
+    <a href="privacy-policy.html" data-lk-priv>Privacy Policy</a>
+    <a href="terms.html" data-lk-terms>Terms of Service</a>
+    <a href="mailto:akalydev@gmail.com" data-lk-mail>Contact support: akalydev@gmail.com</a>
+  </div>
+
+  <div class="card">
+    <section data-lang="en" class="on">
+      <h2>Support</h2>
+      <p>Need help, found a bug, or have feedback about SoPuzz? Email us at <a href="mailto:akalydev@gmail.com">akalydev@gmail.com</a> and we'll get back to you.</p>
+    </section>
+    <section data-lang="tr">
+      <h2>Destek</h2>
+      <p>SoPuzz hakkında yardıma mı ihtiyacınız var, bir hata mı buldunuz veya geri bildiriminiz mi var? <a href="mailto:akalydev@gmail.com">akalydev@gmail.com</a> adresine yazın, size dönüş yapalım.</p>
+    </section>
+    <section data-lang="fr">
+      <h2>Assistance</h2>
+      <p>Besoin d'aide, vous avez trouvé un bug ou un retour sur SoPuzz ? Écrivez-nous à <a href="mailto:akalydev@gmail.com">akalydev@gmail.com</a> et nous vous répondrons.</p>
+    </section>
+    <section data-lang="de">
+      <h2>Support</h2>
+      <p>Brauchen Sie Hilfe, haben Sie einen Fehler gefunden oder Feedback zu SoPuzz? Schreiben Sie an <a href="mailto:akalydev@gmail.com">akalydev@gmail.com</a>, wir melden uns.</p>
+    </section>
+  </div>
+
+  <footer>© 2026 Luxpuzz Games</footer>
+</div>
+
+<script>
+  (function(){
+    var btns=document.querySelectorAll('.langs button');
+    var secs=document.querySelectorAll('[data-lang]');
+    var T={
+      en:{tag:'Wave Collapse Puzzle',priv:'Privacy Policy',terms:'Terms of Service',mail:'Contact support: akalydev@gmail.com'},
+      tr:{tag:'Wave Collapse Bulmaca',priv:'Gizlilik Politikası',terms:'Kullanım Şartları',mail:'Destek: akalydev@gmail.com'},
+      fr:{tag:'Puzzle Wave Collapse',priv:'Politique de confidentialité',terms:"Conditions d'utilisation",mail:'Assistance : akalydev@gmail.com'},
+      de:{tag:'Wave Collapse Rätsel',priv:'Datenschutzerklärung',terms:'Nutzungsbedingungen',mail:'Support: akalydev@gmail.com'}
+    };
+    function set(l){
+      secs.forEach(function(s){s.classList.toggle('on', s.getAttribute('data-lang')===l);});
+      btns.forEach(function(b){b.classList.toggle('active', b.getAttribute('data-set')===l);});
+      var t=T[l];
+      document.querySelector('[data-tag]').textContent=t.tag;
+      document.querySelector('[data-lk-priv]').textContent=t.priv;
+      document.querySelector('[data-lk-terms]').textContent=t.terms;
+      document.querySelector('[data-lk-mail]').textContent=t.mail;
+      // preserve lang when following links
+      document.querySelector('[data-lk-priv]').href='privacy-policy.html?lang='+l;
+      document.querySelector('[data-lk-terms]').href='terms.html?lang='+l;
+      document.documentElement.lang=l;
+      try{history.replaceState(null,'','?lang='+l);}catch(e){}
+    }
+    btns.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-set'));});});
+    var q=(location.search.match(/lang=(en|tr|fr|de)/)||[])[1];
+    var nav=(navigator.language||'en').slice(0,2);
+    set(q || (['en','tr','fr','de'].indexOf(nav)>=0?nav:'en'));
+  })();
+</script>
+</body>
+</html>
